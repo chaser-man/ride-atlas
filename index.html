@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#14201f">
   <title>Ride Atlas</title>
   <link rel="stylesheet" href="leaflet.css">
-  <link rel="stylesheet" href="map-view.css">
+  <link rel="stylesheet" href="map-replay.css">
   <script defer src="leaflet.js"></script>
-  <script defer src="map-view.js"></script>
+  <script defer src="map-replay.js"></script>
 </head>
 <body>
   <main id="atlas" aria-label="Ride Atlas">
@@ -21,12 +21,45 @@
         <option value="topo-light">Topo Light</option>
         <option value="topo-dark">Topo Dark</option>
       </select>
+      <button id="replay-open" type="button" aria-expanded="false" aria-controls="replay" disabled>Replay</button>
       <button id="fit" type="button" disabled>Fit routes</button>
       <label class="opacity" for="opacity">Route opacity
         <input id="opacity" type="range" min="0" max="100" value="65">
       </label>
       <button id="clear" type="button" hidden>Clear highlight</button>
     </div>
+    <aside id="replay" aria-labelledby="replay-title" hidden>
+      <header class="replay-head">
+        <h1 id="replay-title">Ride Replay</h1>
+        <button id="replay-close" type="button" aria-label="Close replay sidebar">×</button>
+      </header>
+      <p class="replay-intro">Watch your routes appear in the order you rode them.</p>
+      <label class="replay-field">Date range
+        <select id="replay-range">
+          <option value="1">1 month</option>
+          <option value="3">3 months</option>
+          <option value="6">6 months</option>
+          <option value="12" selected>1 year</option>
+          <option value="ytd">Year to date</option>
+          <option value="all">All rides</option>
+          <option value="custom">Custom dates</option>
+        </select>
+      </label>
+      <div id="replay-dates" class="replay-dates" hidden>
+        <label class="replay-field">Start date<input id="replay-start" type="date"></label>
+        <label class="replay-field">End date<input id="replay-end" type="date"></label>
+      </div>
+      <p id="replay-span" class="replay-note"></p>
+      <button id="replay-play" type="button">Play replay</button>
+      <div class="replay-timeline">
+        <label for="replay-seek">Timeline</label>
+        <output id="replay-day"></output>
+        <input id="replay-seek" type="range" min="0" max="0" value="0">
+        <p id="replay-count" class="replay-note"></p>
+      </div>
+      <button id="replay-reset" type="button" hidden>Show all routes</button>
+      <p id="replay-message" class="replay-note" role="status" hidden></p>
+    </aside>
     <div id="status" class="status" role="status">Loading routes…</div>
     <div id="basemap-error" class="status" role="status" hidden>Background unavailable. Try another map.</div>
   </main>
