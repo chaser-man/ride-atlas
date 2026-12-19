@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#14201f">
+  <title>Heat Map · Cycling Atlas</title>
+  <link rel="stylesheet" href="leaflet.css">
+  <link rel="stylesheet" href="map-menu.css">
+  <script defer src="leaflet.js"></script>
+  <script defer src="map-menu.js"></script>
+</head>
+<body>
+  <main id="atlas" aria-label="Ride Atlas">
+    <div id="map" aria-label="Cycling routes map"></div>
+    <div class="menu-position">
+      <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Map settings" title="Map settings"
+        aria-controls="map-menu" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <section id="map-menu" class="toolbar" aria-labelledby="map-menu-title" hidden>
+        <h2 id="map-menu-title">Map settings</h2>
+        <a href="./" style="color:#a6f5c9;padding:9px 0">← Cycling Atlas home</a>
+        <label class="map-field" for="basemap">Background map</label>
+        <select id="basemap">
+          <option value="street">Street</option>
+          <option value="satellite">Satellite</option>
+          <option value="topo-light">Topo Light</option>
+          <option value="topo-dark">Topo Dark</option>
+        </select>
+        <label class="map-field opacity" for="opacity">Route opacity
+          <input id="opacity" type="range" min="0" max="100" value="65">
+        </label>
+        <div class="map-actions">
+          <button id="replay-open" type="button" aria-expanded="false" aria-controls="replay" disabled>Replay</button>
+          <button id="fit" type="button" disabled>Fit routes</button>
+          <button id="clear" type="button" hidden>Clear highlight</button>
+        </div>
+      </section>
+    </div>
+    <aside id="replay" aria-labelledby="replay-title" hidden>
+      <header class="replay-head">
+        <h1 id="replay-title">Ride Replay</h1>
+        <button id="replay-close" type="button" aria-label="Close replay sidebar">×</button>
+      </header>
+      <p class="replay-intro">Watch your routes appear in the order you rode them.</p>
+      <label class="replay-field">Date range
+        <select id="replay-range">
+          <option value="1">1 month</option>
+          <option value="3">3 months</option>
+          <option value="6">6 months</option>
+          <option value="12" selected>1 year</option>
+          <option value="ytd">Year to date</option>
+          <option value="all">All rides</option>
+          <option value="custom">Custom dates</option>
+        </select>
+      </label>
+      <div id="replay-dates" class="replay-dates" hidden>
+        <label class="replay-field">Start date<input id="replay-start" type="date"></label>
+        <label class="replay-field">End date<input id="replay-end" type="date"></label>
+      </div>
+      <p id="replay-span" class="replay-note"></p>
+      <button id="replay-play" type="button">Play replay</button>
+      <div class="replay-timeline">
+        <label for="replay-seek">Timeline</label>
+        <output id="replay-day"></output>
+        <input id="replay-seek" type="range" min="0" max="0" value="0">
+        <p id="replay-count" class="replay-note"></p>
+      </div>
+      <button id="replay-reset" type="button" hidden>Show all routes</button>
+      <p id="replay-message" class="replay-note" role="status" hidden></p>
+    </aside>
+    <div id="status" class="status" role="status">Loading routes…</div>
+    <div id="basemap-error" class="status" role="status" hidden>Background unavailable. Try another map.</div>
+  </main>
+</body>
+</html>
