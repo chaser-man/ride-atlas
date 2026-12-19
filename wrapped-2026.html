@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111813">
+<title>2026 Wrapped · Cycling Atlas</title>
+<link rel="stylesheet" href="wrapped-2026.css">
+<script defer src="wrapped-2026-data.js"></script>
+<script defer src="wrapped-2026.js"></script>
+</head>
+<body>
+<header><a href="./">‹ <span>Cycling Atlas</span></a><span class="edition">2026 / YEAR IN REVIEW</span></header>
+<main>
+  <nav class="progress" aria-label="Story cards">
+    <button type="button" aria-label="1 of 5: Opening totals" aria-current="step"></button>
+    <button type="button" aria-label="2 of 5: Longest ride"></button>
+    <button type="button" aria-label="3 of 5: Biggest week"></button>
+    <button type="button" aria-label="4 of 5: Routes through the year"></button>
+    <button type="button" aria-label="5 of 5: Share card"></button>
+  </nav>
+  <div id="story">
+    <article class="slide totals" aria-labelledby="title-1">
+      <div class="orbit" aria-hidden="true"></div><span class="ghost" aria-hidden="true">26</span>
+      <div class="overline">01 / THE OPENING MILES</div>
+      <div class="body">
+        <h1 id="title-1" tabindex="-1">2026 Cycling<br>Wrapped</h1>
+        <div class="number"><span id="total-miles">…</span> <small>MI</small></div>
+        <dl><div><dt>Rides</dt><dd id="ride-count"></dd></div><div><dt>Ride time</dt><dd id="ride-hours"></dd></div></dl>
+      </div>
+      <p class="note">Garmin snapshot through <span id="source-date"></span>.</p>
+    </article>
+    <article class="slide distance" aria-labelledby="title-2" hidden>
+      <div class="overline">02 / THE LONG WAY</div>
+      <svg class="track" viewBox="0 0 480 150" aria-hidden="true"><path pathLength="100" d="M10 118C57 119 71 64 113 76S161 141 198 99 224 12 275 37 313 122 360 92 418 16 470 30"/><circle cx="470" cy="30" r="6"/></svg>
+      <div class="body">
+        <h2 id="title-2" tabindex="-1">Your longest<br>mapped ride</h2>
+        <div class="number"><span id="long-mile"></span> <small>MI</small></div>
+        <p id="long-date" class="note"></p>
+      </div>
+      <p class="note">From the rides in your GPS archive.</p>
+    </article>
+    <article class="slide week" aria-labelledby="title-3" hidden>
+      <div class="overline">03 / SEVEN BIG DAYS</div>
+      <div class="body">
+        <h2 id="title-3" tabindex="-1">Your biggest week</h2>
+        <div class="number"><span id="week-mile"></span> <small>MI</small></div>
+        <p class="note"><span id="week-date"></span> · <span id="week-rides"></span></p>
+        <div id="month-bars" aria-label="Miles ridden by month"></div>
+      </div>
+      <p class="note">The bars show January to December. December is partial.</p>
+    </article>
+    <article class="slide routes" aria-labelledby="title-4" hidden>
+      <div class="overline">04 / THE ROADS ADD UP</div>
+      <h2 id="title-4" tabindex="-1">Watch the year build</h2>
+      <div class="route-frame">
+        <canvas id="route-canvas" role="img" aria-label="Animated traces of your 2026 rides in the St. George area"></canvas>
+        <span id="map-month" class="map-month">Loading routes…</span>
+        <span class="map-place">ST. GEORGE AREA</span>
+      </div>
+      <div class="route-foot"><p class="note" id="reveal-note">Mapped rides through <span id="map-date"></span>.</p><button id="reveal" type="button" disabled>Replay</button></div>
+    </article>
+    <article class="slide share" aria-labelledby="title-5" hidden>
+      <div class="overline">05 / THE FINISH</div>
+      <h2 id="title-5" tabindex="-1">Keep the highlights</h2>
+      <div class="share-preview">
+        <p>CYCLING ATLAS / 2026</p>
+        <div><strong id="share-miles"></strong><span>MILES RIDDEN</span></div>
+        <div class="share-meta"><span id="share-rides"></span><span id="share-hours"></span></div>
+      </div>
+      <div class="share-footer"><a id="save-card" href="cycling-atlas-2026-wrapped.png" download="cycling-atlas-2026-wrapped.png">Save recap image ↓</a><p class="note">No GPS or start points are included in the image.</p></div>
+    </article>
+  </div>
+  <div class="navigation">
+    <button id="back" type="button" aria-label="Previous card">← Back</button>
+    <span id="story-index" aria-live="polite">01 / 05</span>
+    <button id="next" type="button">Next →</button>
+  </div>
+</main>
+</body>
+</html>
