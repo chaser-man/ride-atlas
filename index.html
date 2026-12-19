@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#101715">
 <meta name="description" content="Cycling Atlas: a personal cycling training dashboard and ride heat map.">
 <title>Cycling Atlas</title>
-<link rel="stylesheet" href="training-dashboard.css">
-<script defer src="training-dashboard.js"></script>
+<link rel="stylesheet" href="training-chart.css">
+<script defer src="training-chart.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -24,6 +24,7 @@
       <label>Period<select id="period"><option value="1">1 month</option><option value="3" selected>3 months</option><option value="6">6 months</option><option value="12">1 year</option><option value="all">All history</option><option value="custom">Custom</option></select></label>
       <label>Group by<select id="grouping"><option value="day">Day</option><option value="week" selected>Week</option><option value="month">Month</option></select></label>
       <label>Measure<select id="metric"><option value="distance">Miles</option><option value="time">Ride time</option></select></label>
+      <label>Chart style<select id="chart-style"><option value="bar" selected>Bars</option><option value="line">Line</option></select></label>
       <div id="custom" hidden>
         <label>Start date<input id="start" type="date"></label>
         <label>End date<input id="end" type="date"></label>
