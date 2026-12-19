@@ -7,7 +7,8 @@
 <title>2026 Wrapped · Cycling Atlas</title>
 <link rel="stylesheet" href="wrapped-2026.css">
 <script defer src="wrapped-2026-data.js"></script>
-<script defer src="wrapped-2026.js"></script>
+<link rel="stylesheet" href="wrapped-ride-trace.css">
+<script defer src="wrapped-ride-trace.js"></script>
 </head>
 <body>
 <header><a href="./">‹ <span>Cycling Atlas</span></a><span class="edition">2026 / YEAR IN REVIEW</span></header>
@@ -32,13 +33,15 @@
     </article>
     <article class="slide distance" aria-labelledby="title-2" hidden>
       <div class="overline">02 / THE LONG WAY</div>
-      <svg class="track" viewBox="0 0 480 150" aria-hidden="true"><path pathLength="100" d="M10 118C57 119 71 64 113 76S161 141 198 99 224 12 275 37 313 122 360 92 418 16 470 30"/><circle cx="470" cy="30" r="6"/></svg>
-      <div class="body">
+      <div class="body trace-intro">
         <h2 id="title-2" tabindex="-1">Your longest<br>mapped ride</h2>
         <div class="number"><span id="long-mile"></span> <small>MI</small></div>
-        <p id="long-date" class="note"></p>
       </div>
-      <p class="note">From the rides in your GPS archive.</p>
+      <div class="trace-frame">
+        <div id="long-map" role="img" aria-label="Map of the longest 2026 ride, traced in riding order"></div>
+        <span id="long-state" class="trace-chip">Loading map…</span>
+      </div>
+      <div class="trace-footer"><p id="long-date" class="note"></p><button id="long-replay" type="button" disabled>Replay route</button></div>
     </article>
     <article class="slide week" aria-labelledby="title-3" hidden>
       <div class="overline">03 / SEVEN BIG DAYS</div>
